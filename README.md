@@ -93,6 +93,8 @@ bun src/http.ts      # streamable-http on :3200
 
 ## Links
 
+- **Developer hub:** [dev.varoriya.com](https://dev.varoriya.com/)
+- **API reference:** [dev.varoriya.com/reference/](https://dev.varoriya.com/reference/)
 - **Get an API key:** [varoriya.com](https://varoriya.com)
 - **Varo Generate:** [api.varoriya.com/gen/](https://api.varoriya.com/gen/)
 - **GitHub:** [github.com/varoriya/varo-mcp](https://github.com/varoriya/varo-mcp)
