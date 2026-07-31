@@ -1,0 +1,26 @@
+{
+  "name": "@varo/mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Varo MCP server — image generation tools for AI agents (wraps api.varoriya.com)",
+  "keywords": ["mcp", "model-context-protocol", "ai", "image-generation", "varo", "varoriya"],
+  "homepage": "https://api.varoriya.com/gen/",
+  "repository": { "type": "git", "url": "https://github.com/varoriya/varo-mcp.git" },
+  "bugs": { "url": "https://github.com/varoriya/varo-mcp/issues" },
+  "license": "MIT",
+  "bin": { "varo-mcp": "dist/index.js" },
+  "files": ["dist", "README.md", "LICENSE"],
+  "engines": { "node": ">=18" },
+  "publishConfig": { "access": "public" },
+  "scripts": {
+    "start": "bun src/index.ts",
+    "start:http": "bun src/http.ts",
+    "build": "bun build src/index.ts --target node --outfile dist/index.js",
+    "prepublishOnly": "bun run build"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "zod": "^3.23.8",
+    "postgres": "^3.4.9"
+  }
+}

@@ -1,0 +1,18 @@
+[Unit]
+Description=Varo MCP — remote MCP server (Streamable HTTP)
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/srv/api/varo-mcp
+ExecStart=/root/.bun/bin/bun run src/http.ts
+Restart=always
+RestartSec=5
+Environment=NODE_ENV=production
+Environment=MCP_PORT=3200
+Environment=MCP_HOST=127.0.0.1
+Environment=VARO_API_BASE=https://api.varoriya.com
+
+[Install]
+WantedBy=multi-user.target
