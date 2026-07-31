@@ -4,69 +4,92 @@
 [![MCP](https://img.shields.io/badge/Model%20Context%20Protocol-server-blue)](https://modelcontextprotocol.io)
 [![GitHub](https://img.shields.io/badge/GitHub-varo--mcp-181717?logo=github)](https://github.com/varoriya/varo-mcp)
 
-Image-generation tools for AI agents. A thin [Model Context Protocol](https://modelcontextprotocol.io)
-server that wraps the **Varo Generate API** (`api.varoriya.com`) — so agents
-like VS Code Copilot, Claude Desktop, and Cursor can create images directly.
+Image, video & audio generation tools for AI agents. A [Model Context Protocol](https://modelcontextprotocol.io)
+server that wraps the **Varo Generate API** (`api.varoriya.com`) — so agents like
+Claude, VS Code Copilot, and Cursor can create images, video, and audio directly.
 
 ## Tools
 
 | Tool | What it does |
 |------|--------------|
-| `varo_list_models` | List models, prices, qualities, aspect ratios (no key needed) |
-| `varo_quote_price` | Coin cost of a request without creating it |
-| `varo_generate_image` | Generate an image (submits + waits) → returns the image + CDN URL |
-| `varo_get_job` | Check a job by `job_id` (for long jobs) |
+| `varo_generate_image` | Create an image (z-image, Grok, Nano Banana Pro, Seedream 5 Pro) |
+| `varo_generate_video` | Create a video (Seedance 2.0, WAN, Grok) — with audio |
+| `varo_generate_audio` | Create audio — music, ambience, SFX, voiceover (Seed Audio) |
+| `varo_get_job` | Poll a job for its result URL |
+| `varo_registry_quote` | Price a blockchain registration — returns a single-use quote token |
+| `varo_registry_register` | Permanently register a creation on the Varoriya Registry (Polygon) |
+| `varo_quote_price` · `varo_list_models` | Price a request / list models (no key needed) |
+| `varo_balance` · `varo_topup` | Check VaroCoin balance / top up via PromptPay QR |
 
 ## Setup
 
-```bash
-bun install
+### Option A — Remote server (recommended)
+
+Connect to the hosted MCP server over Streamable HTTP. Sign in with your Varoriya
+account via OAuth — **no key to paste**.
+
+```
+https://mcp.varoriya.com
 ```
 
-Get a generation key (`varo_gk_…`) from https://varoriya.com.
+Add it as a remote/HTTP MCP server in your client. In VS Code — `.vscode/mcp.json`:
 
-### VS Code — `.vscode/mcp.json`
+```json
+{
+  "servers": {
+    "varo": { "type": "http", "url": "https://mcp.varoriya.com" }
+  }
+}
+```
+
+### Option B — Local (stdio bridge)
+
+For clients that only speak stdio. `mcp-remote` bridges to the same hosted server
+and handles OAuth for you — no key needed. `npx` fetches it automatically.
+
+**VS Code** — `.vscode/mcp.json`
 ```json
 {
   "servers": {
     "varo": {
-      "command": "bun",
-      "args": ["C:/Projects/varoriya/varo-mcp/src/index.ts"],
-      "env": { "VARO_API_KEY": "varo_gk_xxxxxxxx" }
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://mcp.varoriya.com"]
     }
   }
 }
 ```
 
-### Claude Desktop — `claude_desktop_config.json`
+**Claude Desktop** — `claude_desktop_config.json`
 ```json
 {
   "mcpServers": {
     "varo": {
-      "command": "bun",
-      "args": ["C:/Projects/varoriya/varo-mcp/src/index.ts"],
-      "env": { "VARO_API_KEY": "varo_gk_xxxxxxxx" }
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://mcp.varoriya.com"]
     }
   }
 }
 ```
 
-Restart the client. Then just ask:
+Prefer a key over OAuth? Append it as a header:
+`"args": ["-y", "mcp-remote", "https://mcp.varoriya.com", "--header", "Authorization: Bearer varo_gk_xxxx"]`
+(get a key at [varoriya.com/account/key](https://varoriya.com/account/key)).
+
+Restart the client, then just ask:
 > "Generate a 16:9 image of a lighthouse at sunrise with z-image."
 
-The agent calls `varo_generate_image` and shows you the result.
+## Run from source (dev)
 
-## Env
-
-| Var | Default | Notes |
-|-----|---------|-------|
-| `VARO_API_KEY` | — | Your `varo_gk_…` key. Required for generate/quote. |
-| `VARO_API_BASE` | `https://api.varoriya.com` | API base URL. |
-
-## Smoke test
 ```bash
-VARO_API_KEY=varo_gk_xxxx bun test-client.ts
+bun install
+bun src/index.ts     # stdio
+bun src/http.ts      # streamable-http on :3200
 ```
+
+| Env | Default | Notes |
+|-----|---------|-------|
+| `VARO_API_KEY` | — | Optional `varo_gk_…` key (skips OAuth) |
+| `VARO_API_BASE` | `https://api.varoriya.com` | API base URL |
 
 ## Links
 
